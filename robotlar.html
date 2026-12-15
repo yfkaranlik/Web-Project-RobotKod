@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot Projeleri | RobotKod</title>
+  <meta name="description" content="Arduino ve L298N motor sürücü ile engelden kaçan robot, çizgi izleyen robot ve Bluetooth kontrollü araç yapımı.">
+  <meta name="author" content="Yusuf Furkan Karanlık">
+  <link rel="icon" href="img/favicon.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="ust">
+  <header>
+    <nav class="ust-menu">
+      <a class="logo" href="index.html">RobotKod</a>
+      <div class="menu-linkleri">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="uygulamalar.html">Uygulamalar</a>
+        <a class="aktif" href="robotlar.html">Robot Projeleri</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Robot projeleri</h1>
+    <p>Temel uygulamalardan sonra iki motorlu şasi (2 DC motor, 2 tekerlek, 1 sarhoş tekerlek) ve L298N motor sürücü ile yapılabilecek üç robot projesi.</p>
+
+    <nav class="sayfa-ici" aria-label="Robot projeleri listesi">
+      <a href="#engel">1. Engelden Kaçan Robot</a>
+      <a href="#cizgi">2. Çizgi İzleyen Robot</a>
+      <a href="#bluetooth">3. Bluetooth Kontrollü Araç</a>
+    </nav>
+
+    <div class="tablo-kutu">
+      <table>
+        <thead>
+          <tr>
+            <th>Proje</th>
+            <th>Ana Sensör / Modül</th>
+            <th>Zorluk</th>
+            <th>Tahmini Süre</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Engelden Kaçan Robot</td>
+            <td>HC-SR04 Ultrasonik Sensör</td>
+            <td>Başlangıç</td>
+            <td>1 – 2 saat</td>
+          </tr>
+          <tr>
+            <td>Çizgi İzleyen Robot</td>
+            <td>2x IR Kızılötesi Sensör</td>
+            <td>Orta</td>
+            <td>2 – 3 saat</td>
+          </tr>
+          <tr>
+            <td>Bluetooth Kontrollü Araç</td>
+            <td>HC-05 Bluetooth Modülü</td>
+            <td>Orta</td>
+            <td>2 saat</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="kart" id="engel">
+      <h2>1. Engelden kaçan robot</h2>
+      <figure class="foto-kutu">
+        <img src="img/robot-engel.jpeg" alt="HC-SR04 mesafe sensörlü engelden kaçan robot">
+        <figcaption>Ön kısmında HC-SR04 mesafe sensörü bulunan iki tekerlekli robot şasisi</figcaption>
+      </figure>
+      <div class="akis">
+        <span>HC-SR04</span>
+        <span>Arduino</span>
+        <span>L298N</span>
+        <span>Motorlar</span>
+      </div>
+      <div class="etiketler">
+        <span>Arduino</span>
+        <span>L298N</span>
+        <span>HC-SR04</span>
+        <span>2 DC motor + şasi</span>
+        <span>Pil yuvası</span>
+      </div>
+      <ul>
+        <li>Motorları ve tekerlekleri şasiye monte et.</li>
+        <li><strong>L298N</strong>: Motorları OUT1-2 ve OUT3-4'e, IN1-IN4 girişlerini Arduino <strong>5, 6, 7, 8</strong> pinlerine bağla. Pil + ucu 12V girişine, pil − ucu GND'ye; Arduino GND ile ortak olsun.</li>
+        <li><strong>HC-SR04</strong>: VCC→5V, GND→GND, Trig→<strong>9</strong>, Echo→<strong>10</strong>. Sensörü robotun önüne yerleştir.</li>
+        <li>Kodu yükle; robot önünde 20 cm içinde engel görünce sola dönmeli.</li>
+      </ul>
+      <pre><code>const int trig = 9, echo = 10;
+
+void setup() {
+  for (int p = 5; p &lt;= 8; p++) pinMode(p, OUTPUT);
+  pinMode(trig, OUTPUT);
+  pinMode(echo, INPUT);
+}
+
+long mesafe() {
+  digitalWrite(trig, LOW);  delayMicroseconds(2);
+  digitalWrite(trig, HIGH); delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  return pulseIn(echo, HIGH) / 58;
+}
+
+void ileri() { digitalWrite(5,HIGH); digitalWrite(6,LOW); digitalWrite(7,HIGH); digitalWrite(8,LOW); }
+void sola()  { digitalWrite(5,LOW);  digitalWrite(6,HIGH); digitalWrite(7,HIGH); digitalWrite(8,LOW); }
+
+void loop() {
+  if (mesafe() &lt; 20) {
+    sola();
+    delay(500);
+  } else {
+    ileri();
+  }
+}</code></pre>
+      <p><strong>İpucu:</strong> Robot geri gidiyorsa ilgili motorun iki kablosunu yer değiştir.</p>
+    </article>
+
+    <article class="kart" id="cizgi">
+      <h2>2. Çizgi izleyen robot</h2>
+      <figure class="foto-kutu">
+        <img src="img/robot-cizgi.jpeg" alt="Siyah çizgi üzerinde ilerleyen IR sensörlü robot">
+        <figcaption>Siyah bant parkuru üzerinde ilerleyen IR sensörlü çizgi izleyen robot</figcaption>
+      </figure>
+      <div class="akis">
+        <span>IR sensörler</span>
+        <span>Arduino</span>
+        <span>L298N</span>
+        <span>Motorlar</span>
+      </div>
+      <div class="etiketler">
+        <span>Arduino</span>
+        <span>L298N</span>
+        <span>2 IR çizgi sensörü</span>
+        <span>2 DC motor + şasi</span>
+        <span>Pil yuvası</span>
+        <span>Siyah bant parkur</span>
+      </div>
+      <ul>
+        <li>Aynı şasiyi ve L298N bağlantılarını kullan.</li>
+        <li>Sensörleri robotun önüne, çizginin iki yanına gelecek şekilde tak: sol sensör → <strong>2. pin</strong>, sağ sensör → <strong>3. pin</strong> (VCC→5V, GND→GND).</li>
+        <li>Beyaz zemine siyah bant yapıştırarak parkuru hazırla.</li>
+        <li>Kodu yükle ve robotu çizgi üzerine koy.</li>
+      </ul>
+      <pre><code>void setup() {
+  pinMode(2, INPUT);
+  pinMode(3, INPUT);
+  for (int p = 5; p &lt;= 8; p++) pinMode(p, OUTPUT);
+}
+
+void git(bool solMotor, bool sagMotor) {
+  digitalWrite(5, solMotor); digitalWrite(6, LOW);
+  digitalWrite(7, sagMotor); digitalWrite(8, LOW);
+}
+
+void loop() {
+  bool solSensor = digitalRead(2);
+  bool sagSensor = digitalRead(3);
+
+  if (!solSensor &amp;&amp; !sagSensor) git(1, 1);
+  else if (solSensor)           git(0, 1);
+  else                          git(1, 0);
+}</code></pre>
+      <p><strong>İpucu:</strong> Sensörün çıkışı ters çalışıyorsa (siyahta 0 veriyorsa) okuma değerlerinin önüne <code>!</code> koy.</p>
+    </article>
+
+    <article class="kart" id="bluetooth">
+      <h2>3. Bluetooth kontrollü araç</h2>
+      <figure class="foto-kutu">
+        <img src="img/robot-bluetooth.jpeg" alt="HC-05 Bluetooth modüllü Arduino robot araç">
+        <figcaption>HC-05 Bluetooth modülü takılı uzaktan kontrollü robot araç</figcaption>
+      </figure>
+      <div class="akis">
+        <span>Telefon</span>
+        <span>HC-05</span>
+        <span>Arduino</span>
+        <span>Motorlar</span>
+      </div>
+      <div class="etiketler">
+        <span>Arduino</span>
+        <span>L298N</span>
+        <span>HC-05</span>
+        <span>1 kΩ + 2 kΩ direnç</span>
+        <span>2 DC motor + şasi</span>
+        <span>Pil yuvası</span>
+      </div>
+      <ul>
+        <li>Aynı şasiyi ve L298N bağlantılarını kullan.</li>
+        <li><strong>HC-05</strong>: VCC→5V, GND→GND, TXD→<strong>10</strong>. RXD'yi 1 kΩ ve 2 kΩ dirençten oluşan gerilim bölücüyle <strong>11. pine</strong> bağla (3,3V koruması).</li>
+        <li>Telefona F, B, L, R, S harflerini gönderen bir Bluetooth kumanda uygulaması kur; HC-05 ile eşleştir (şifre genelde 1234).</li>
+        <li>Kodu yükle ve robotu telefondan sür.</li>
+      </ul>
+      <pre><code>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial bt(10, 11);
+
+void setup() {
+  bt.begin(9600);
+  for (int p = 5; p &lt;= 8; p++) pinMode(p, OUTPUT);
+}
+
+void loop() {
+  if (bt.available()) {
+    char k = bt.read();
+    for (int p = 5; p &lt;= 8; p++) digitalWrite(p, LOW);
+    if (k == 'F') { digitalWrite(5, HIGH); digitalWrite(7, HIGH); }
+    if (k == 'B') { digitalWrite(6, HIGH); digitalWrite(8, HIGH); }
+    if (k == 'L') { digitalWrite(6, HIGH); digitalWrite(7, HIGH); }
+    if (k == 'R') { digitalWrite(5, HIGH); digitalWrite(8, HIGH); }
+  }
+}</code></pre>
+      <p><strong>Not:</strong> Kod yüklenirken HC-05'in TXD kablosunu çıkarmak gerekebilir.</p>
+    </article>
+
+    <p class="yukari-cik"><a href="#ust">Yukarı çık ↑</a></p>
+  </main>
+
+  <footer>Bilgisayar Mühendisliği | Web Tasarımı Ödevi | Hazırlayan: Yusuf Furkan Karanlık</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İletişim | RobotKod</title>
+  <meta name="description" content="Arduino devre bağlantılarında sık karşılaşılan hataların çözümleri, proje önerileri ve iletişim formu.">
+  <meta name="author" content="Yusuf Furkan Karanlık">
+  <link rel="icon" href="img/favicon.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="ust">
+  <header>
+    <nav class="ust-menu">
+      <a class="logo" href="index.html">RobotKod</a>
+      <div class="menu-linkleri">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="uygulamalar.html">Uygulamalar</a>
+        <a href="robotlar.html">Robot Projeleri</a>
+        <a class="aktif" href="iletisim.html">İletişim</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>İletişim ve soru formu</h1>
+    <p>Devre bağlantılarında takıldığın bir yer olursa ya da proje önerin varsa aşağıdaki formdan yazabilirsin. Önce sık karşılaşılan hatalara da göz atabilirsin.</p>
+
+    <section class="sss-alani">
+      <h2>Sık karşılaşılan hatalar</h2>
+      <details>
+        <summary>LED devreye bağlı ama hiç yanmıyor</summary>
+        <p>LED'in uzun bacağının (+) dirence ve dijital pine, kısa bacağının (-) ise GND'ye bağlı olduğundan emin ol. LED ters takıldığında akım geçirmez.</p>
+      </details>
+      <details>
+        <summary>Arduino IDE'de COM portu görünmüyor</summary>
+        <p>Klon Arduino Uno kullanıyorsan CH340 sürücüsünü kurman gerekir. Ayrıca sadece şarj destekleyen USB kabloları veri aktarmaz; veri destekli bir kablo dene.</p>
+      </details>
+      <details>
+        <summary>Robot motorları yanlış yöne dönüyor</summary>
+        <p>Ters dönen motorun L298N üzerindeki iki kablosunu yer değiştirmen yeterli. Kod tarafında pin sırasını değiştirmekle uğraşmana gerek kalmaz.</p>
+      </details>
+    </section>
+
+    <article class="kart">
+      <h2>Mesaj gönder</h2>
+      <form class="iletisim-formu" id="iletisim-formu">
+        <div class="form-alani">
+          <label for="ad-soyad">Ad Soyad</label>
+          <input id="ad-soyad" name="ad_soyad" type="text" placeholder="Ad Soyad" required>
+        </div>
+        <div class="form-alani">
+          <label for="eposta">E-posta</label>
+          <input id="eposta" name="eposta" type="email" placeholder="ornek@posta.com" required>
+        </div>
+        <div class="form-alani">
+          <label for="konu">Konu</label>
+          <select id="konu" name="konu">
+            <option value="devre">Devre / Bağlantı Sorusu</option>
+            <option value="kod">Arduino Kod Hatası</option>
+            <option value="oneri">Proje Önerisi</option>
+            <option value="genel">Genel İletişim</option>
+          </select>
+        </div>
+        <div class="form-alani">
+          <label for="mesaj">Mesajın</label>
+          <textarea id="mesaj" name="mesaj" rows="5" placeholder="Yaşadığın sorunu veya proje fikrini kısaca yaz..." required></textarea>
+        </div>
+        <button class="buton" type="submit">Formu gönder</button>
+        <p class="form-bilgi" id="form-bilgi" hidden></p>
+      </form>
+    </article>
+  </main>
+
+  <footer>Bilgisayar Mühendisliği | Web Tasarımı Ödevi | Hazırlayan: Yusuf Furkan Karanlık</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

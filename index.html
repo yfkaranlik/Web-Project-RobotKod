@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anasayfa | RobotKod</title>
+  <meta name="description" content="Arduino Uno, temel elektronik devreler ve başlangıç seviyesi robot projeleri için Türkçe öğrenme rehberi.">
+  <meta name="author" content="Yusuf Furkan Karanlık">
+  <link rel="icon" href="img/favicon.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="ust">
+  <header>
+    <nav class="ust-menu">
+      <a class="logo" href="index.html">RobotKod</a>
+      <div class="menu-linkleri">
+        <a class="aktif" href="index.html">Ana Sayfa</a>
+        <a href="uygulamalar.html">Uygulamalar</a>
+        <a href="robotlar.html">Robot Projeleri</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-metin">
+        <h1>Arduino ile Robotik ve Kodlama</h1>
+        <p>Çevresini algılayan, karar veren ve hareket eden devreleri sıfırdan öğrenmek için temel uygulamalar ve basit robot projeleri.</p>
+        <a class="buton" href="uygulamalar.html">İlk uygulamaya başla</a>
+        <a class="buton buton-ikincil" href="robotlar.html">Robot projelerine bak</a>
+      </div>
+
+      <figure class="foto-kutu">
+        <img src="img/arduino-calisma-masasi.jpeg" alt="Çalışma masasında Arduino Uno ve elektronik devre elemanları">
+      </figure>
+    </section>
+
+    <h2>Robotik nedir?</h2>
+    <p>Robotik; makineleri tasarlama, üretme ve programlama alanıdır. Bir robot, çevresini <strong>algılayan</strong>, aldığı bilgiye göre <strong>karar veren</strong> ve fiziksel bir iş <strong>yapan</strong> sistemdir. Fabrikalardaki robot kollar, robot süpürgeler ve otonom araçlar bunun örnekleridir.</p>
+
+    <div class="izgara">
+      <article class="kart">
+        <h3>1. Algıla</h3>
+        <p>Sensörler ışığı, mesafeyi, sıcaklığı ya da bir tuşa basılmasını ölçer.</p>
+      </article>
+      <article class="kart">
+        <h3>2. Karar ver</h3>
+        <p>Mikrodenetleyici (ör. Arduino) sensör verisini yazılan koda göre yorumlar.</p>
+      </article>
+      <article class="kart">
+        <h3>3. Hareket et</h3>
+        <p>Motorlar, servolar, LED ve buzzer kararı fiziksel harekete dönüştürür.</p>
+      </article>
+    </div>
+
+    <h2>Kodlama nedir?</h2>
+    <p>Kodlama, bir bilgisayara ya da mikrodenetleyiciye ne yapacağını adım adım yazılı komutlarla anlatmaktır. Aşağıdaki Arduino kodu bir LED'i saniyede bir yakıp söndürür:</p>
+
+    <pre><code>void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}</code></pre>
+
+    <h2>Arduino Uno temel pin özeti</h2>
+    <div class="tablo-kutu">
+      <table>
+        <thead>
+          <tr>
+            <th>Pin Grubu</th>
+            <th>Pinler</th>
+            <th>Görev</th>
+            <th>Örnek Kullanım</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dijital Giriş / Çıkış</td>
+            <td>0 – 13</td>
+            <td>HIGH (5V) veya LOW (0V) okuma / yazma</td>
+            <td>LED, buton, buzzer, HC-SR04</td>
+          </tr>
+          <tr>
+            <td>PWM Pinleri (~)</td>
+            <td>3, 5, 6, 9, 10, 11</td>
+            <td>Değişken çıkış sinyali üretme</td>
+            <td>LED parlaklığı, motor hızı, servo</td>
+          </tr>
+          <tr>
+            <td>Analog Giriş</td>
+            <td>A0 – A5</td>
+            <td>0–1023 arası voltaj değeri okuma</td>
+            <td>Potansiyometre, LDR, sıcaklık sensörü</td>
+          </tr>
+          <tr>
+            <td>Güç Pinleri</td>
+            <td>5V, 3.3V, GND, Vin</td>
+            <td>Devreye besleme ve toprak hattı sağlama</td>
+            <td>Sensör ve modül güç bağlantısı</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Hangi programlar ve malzemelerle yapılır?</h2>
+    <div class="izgara">
+      <article class="kart">
+        <h3>Yazılım araçları</h3>
+        <ul>
+          <li><a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">Arduino IDE</a> (C/C++ kodlama)</li>
+          <li><a href="https://www.tinkercad.com/" target="_blank" rel="noopener">Tinkercad Circuits</a> (tarayıcıda simülasyon)</li>
+          <li><a href="https://mblock.cc/" target="_blank" rel="noopener">mBlock</a> (blok tabanlı kodlama)</li>
+          <li><a href="https://thonny.org/" target="_blank" rel="noopener">Thonny</a> (MicroPython editörü)</li>
+        </ul>
+      </article>
+      <article class="kart">
+        <h3>Temel malzemeler</h3>
+        <ul>
+          <li>Arduino Uno, breadboard, jumper kablo</li>
+          <li>LED, 220 Ω direnç, buton, potansiyometre</li>
+          <li>Servo motor, DC motor, L298N motor sürücü</li>
+          <li>HC-SR04 mesafe ve IR çizgi sensörleri</li>
+        </ul>
+      </article>
+    </div>
+
+    <h2>Öğrenme yolu</h2>
+    <p>Önce basit devrelerle başla, sonra robotu kur:</p>
+    <div class="akis">
+      <span>1. LED yak</span>
+      <span>2. Buton oku</span>
+      <span>3. Servo döndür</span>
+      <span>4. Robot yap</span>
+    </div>
+  </main>
+
+  <footer>Bilgisayar Mühendisliği | Web Tasarımı Ödevi | Hazırlayan: Yusuf Furkan Karanlık</footer>
+</body>
+</html>

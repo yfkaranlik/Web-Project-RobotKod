@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uygulamalar | RobotKod</title>
+  <meta name="description" content="Arduino Uno ile LED, buton, potansiyometre, buzzer ve servo motor uygulamaları ile pratik LED direnç hesaplayıcı.">
+  <meta name="author" content="Yusuf Furkan Karanlık">
+  <link rel="icon" href="img/favicon.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="ust">
+  <header>
+    <nav class="ust-menu">
+      <a class="logo" href="index.html">RobotKod</a>
+      <div class="menu-linkleri">
+        <a href="index.html">Ana Sayfa</a>
+        <a class="aktif" href="uygulamalar.html">Uygulamalar</a>
+        <a href="robotlar.html">Robot Projeleri</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1>Adım adım uygulamalar</h1>
+    <p>Basit olandan zora doğru beş temel uygulama. Önce bağlantıları kurup sonra kodu karta yükleyebilir ya da Tinkercad üzerinde deneyebilirsin.</p>
+
+    <nav class="sayfa-ici" aria-label="Uygulamalar listesi">
+      <a href="#led">1. LED</a>
+      <a href="#direnc-hesap">Direnç Hesaplayıcı</a>
+      <a href="#buton">2. Buton</a>
+      <a href="#pot">3. Potansiyometre</a>
+      <a href="#buzzer">4. Buzzer</a>
+      <a href="#servo">5. Servo</a>
+    </nav>
+    <article class="kart" id="led">
+      <h2>1. LED yakıp söndür</h2>
+<figure class="foto-kutu led-efekt">
+  <img src="img/devre-led-sonuk.jpeg" alt="Breadboard üzerinde sönük LED devresi">
+  <img class="ust-gorsel" src="img/devre-led-yanik.jpeg" alt="Breadboard üzerinde yanan LED devresi">
+  <figcaption>Üzerine gelerek pindeki LED'i yakabilirsin</figcaption>
+</figure>
+      <div class="etiketler">
+        <span>Arduino</span>
+        <span>LED</span>
+        <span>220 Ω direnç</span>
+        <span>Breadboard</span>
+        <span>2 jumper</span>
+      </div>
+      <ul>
+        <li>Direnci ve LED'i breadboard'a tak. LED'in <strong>uzun bacağı</strong> direncin ucuyla aynı sütunda olsun.</li>
+        <li>Direncin diğer ucunu jumper kablo ile Arduino <strong>13. pine</strong> bağla.</li>
+        <li>LED'in kısa bacağını jumper kablo ile <strong>GND</strong> pinine bağla.</li>
+        <li>Kodu yükle; LED saniyede bir yanıp sönmeli.</li>
+      </ul>
+      <pre><code>void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}</code></pre>
+    </article>
+
+    <article class="kart">
+      <h3>Dene: sanal LED</h3>
+      <p>Kodundaki <code>delay()</code> değerini değiştirince LED'in yanıp sönme hızı nasıl değişir?</p>
+      <div class="simulator">
+        <div id="sanal-led" role="img" aria-label="Sanal LED"></div>
+        <label for="hiz-ayari">
+          delay(<span id="hiz-degeri">1000</span>) ms<br>
+          <input id="hiz-ayari" type="range" min="100" max="2000" step="100" value="1000">
+        </label>
+      </div>
+    </article>
+    <article class="kart" id="direnc-hesap">
+      <h3>LED Direnç Hesaplayıcı</h3>
+      <p>LED'in yanmaması için gereken ön direnç değerini Ohm yasasına göre </p>
+      <p>(<code>R = (V<sub>kaynak</sub> - V<sub>LED</sub>) / I</code>) hesaplayabilirsin.</p>
+      <form class="hesap-form" id="direnc-formu">
+        <div class="form-alani">
+          <label for="kaynak-volt">Kaynak Voltajı (V)</label>
+          <input id="kaynak-volt" name="kaynak_volt" type="number" value="5" min="1" max="24" step="0.1" required>
+        </div>
+        <div class="form-alani">
+          <label for="led-volt">LED Rengi (İleri Gerilim)</label>
+          <select id="led-volt" name="led_volt">
+            <option value="2.0">Kırmızı (2.0 V)</option>
+            <option value="2.1">Sarı / Turuncu (2.1 V)</option>
+            <option value="2.2">Yeşil (2.2 V)</option>
+            <option value="3.2">Mavi / Beyaz (3.2 V)</option>
+          </select>
+        </div>
+        <div class="form-alani">
+          <label for="led-akim">LED Akımı (mA)</label>
+          <input id="led-akim" name="led_akim" type="number" value="20" min="5" max="30" step="1" required>
+        </div>
+        <button class="buton" type="submit">Hesapla</button>
+      </form>
+      <p class="form-bilgi" id="direnc-sonuc">5V kaynak, kırmızı LED (2.0V) ve 20 mA için gereken direnç: <strong>150 Ω</strong> (Standart: 150 Ω veya 220 Ω).</p>
+    </article>
+
+    <article class="kart" id="buton">
+      <h2>2. Butonla LED kontrolü</h2>
+      <div class="etiketler">
+        <span>Arduino</span>
+        <span>LED + 220 Ω</span>
+        <span>Buton</span>
+        <span>Jumper kablolar</span>
+      </div>
+      <ul>
+        <li>LED devresini 1. uygulamadaki gibi kur (13. pin).</li>
+        <li>Butonun bir ucunu <strong>2. pine</strong>, diğer ucunu <strong>GND</strong>'ye bağla.</li>
+        <li>Kodu yükle; butona basınca LED yanmalı.</li>
+      </ul>
+      <pre><code>void setup() {
+  pinMode(2, INPUT_PULLUP);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(2) == LOW) {
+    digitalWrite(13, HIGH);
+  } else {
+    digitalWrite(13, LOW);
+  }
+}</code></pre>
+    </article>
+
+    <article class="kart" id="pot">
+      <h2>3. Potansiyometre ile parlaklık ayarı</h2>
+      <div class="etiketler">
+        <span>Arduino</span>
+        <span>LED + 220 Ω</span>
+        <span>10 kΩ potansiyometre</span>
+      </div>
+      <ul>
+        <li>Potansiyometrenin sol ucunu <strong>5V</strong>, sağ ucunu <strong>GND</strong>, orta ucunu <strong>A0</strong> pinine bağla.</li>
+        <li>LED + direnç devresini <strong>9. pine</strong> bağla (9 numaralı pin PWM destekler).</li>
+        <li>Kodu yükle; potansiyometreyi çevirdikçe LED parlaklığı değişmeli.</li>
+      </ul>
+      <pre><code>void setup() {
+  pinMode(9, OUTPUT);
+}
+
+void loop() {
+  int deger = analogRead(A0);   // 0-1023
+  analogWrite(9, deger / 4);    // 0-255
+}</code></pre>
+    </article>
+
+    <article class="kart" id="buzzer">
+      <h2>4. Buzzer ile alarm sesi</h2>
+      <div class="etiketler">
+        <span>Arduino</span>
+        <span>Buzzer</span>
+        <span>2 jumper</span>
+      </div>
+      <ul>
+        <li>Buzzer'ın <strong>+</strong> bacağını <strong>8. pine</strong> bağla.</li>
+        <li>Diğer bacağı <strong>GND</strong>'ye bağla.</li>
+        <li>Kodu yükle; iki farklı tonda alarm sesi çalmalı.</li>
+      </ul>
+      <pre><code>void setup() {}
+
+void loop() {
+  tone(8, 1000);
+  delay(300);
+  tone(8, 1500);
+  delay(300);
+}</code></pre>
+      <p><strong>Not:</strong> İki farklı ton için <strong>pasif</strong> buzzer gerekir; aktif buzzer tek tonda ses çıkarır.</p>
+    </article>
+
+    <article class="kart" id="servo">
+      <h2>5. Servo motoru döndür</h2>
+      <figure class="foto-kutu led-efekt">
+  <img src="img/devre-servo-0.jpeg" alt="Arduino'ya bağlı SG90 servo motor 0 derece konumunda">
+  <img class="ust-gorsel" src="img/devre-servo-90.jpeg" alt="Arduino'ya bağlı SG90 servo motor 90 derece konumunda">
+  <figcaption>Üzerine gelerek SG90 servo motoru 0°'den 90°'ye döndürebilirsin</figcaption>
+</figure>
+      <div class="etiketler">
+        <span>Arduino</span>
+        <span>SG90 servo</span>
+        <span>3 jumper</span>
+      </div>
+      <ul>
+        <li>Servonun kahverengi (siyah) kablosunu <strong>GND</strong>'ye bağla.</li>
+        <li>Kırmızı kabloyu <strong>5V</strong>'a bağla.</li>
+        <li>Turuncu (sarı) sinyal kablosunu <strong>6. pine</strong> bağla.</li>
+        <li>Kodu yükle; servo 0°, 90° ve 180° konumlarına gitmeli.</li>
+      </ul>
+      <pre><code>#include &lt;Servo.h&gt;
+Servo s;
+
+void setup() {
+  s.attach(6);
+}
+
+void loop() {
+  s.write(0);   delay(1000);
+  s.write(90);  delay(1000);
+  s.write(180); delay(1000);
+}</code></pre>
+    </article>
+
+    <p class="yukari-cik"><a href="#ust">Yukarı çık ↑</a></p>
+  </main>
+
+  <footer>Bilgisayar Mühendisliği | Web Tasarımı Ödevi | Hazırlayan: Yusuf Furkan Karanlık</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
